@@ -17,7 +17,7 @@ class Product extends Model
     use HasPublicId, HasTranslations, SoftDeletes;
 
     protected $fillable = [
-        'sku', 'category_id', 'status', 'purchase_mode', 'net_weight_grams',
+        'sku', 'brand', 'category_id', 'status', 'purchase_mode', 'net_weight_grams',
         'packaging_type', 'shelf_life_days', 'country_of_origin',
     ];
 

@@ -12,4 +12,9 @@ return [
         'GBP' => 2,
     ],
     'default_currency' => 'USD',
+
+    'price_types' => ['retail', 'wholesale'],
+
+    // Disk for product images and documents: public (local dev) or s3 (staging/production).
+    'media_disk' => env('MEDIA_DISK', 'public'),
 ];

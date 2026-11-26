@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CurrencySeeder::class,
             WarehouseSeeder::class,
             RoleSeeder::class,
+            CategorySeeder::class,
         ]);
 
         if (app()->environment('local')) {
@@ -30,6 +31,7 @@ class DatabaseSeeder extends Seeder
             );
             $admin->syncRoles('super_admin');
 
+            // Dev-only placeholder product (uses its own 'sauces' category). Delete once real data is imported.
             $this->call(SampleCatalogSeeder::class);
         }
     }
