@@ -5,6 +5,7 @@ namespace App\Domain\Orders\Models;
 use App\Domain\Orders\Enums\OrderStatus;
 use App\Domain\Orders\Enums\OrderType;
 use App\Domain\Orders\Enums\PaymentStatus;
+use App\Domain\Quotations\Models\Quotation;
 use App\Models\User;
 use App\Support\Concerns\HasPublicId;
 use App\Support\Money;
@@ -19,7 +20,8 @@ class Order extends Model
 
     protected $fillable = [
         'reference', 'idempotency_key', 'user_id', 'quotation_id', 'order_type', 'status', 'payment_status',
-        'currency', 'currency_precision', 'subtotal_minor', 'shipping_minor', 'tax_minor', 'total_minor',
+        'currency', 'currency_precision', 'subtotal_minor', 'discount_minor', 'shipping_minor', 'tax_minor', 'total_minor',
+        'payment_terms', 'deposit_percent', 'incoterm',
         'customer_email', 'customer_phone', 'shipping_address', 'billing_address', 'shipping_zone_name', 'notes',
         'placed_at', 'reservation_expires_at', 'cancelled_at',
     ];
@@ -43,6 +45,11 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function quotation(): BelongsTo
+    {
+        return $this->belongsTo(Quotation::class);
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
@@ -64,14 +71,29 @@ class Order extends Model
         return $this->money($this->subtotal_minor);
     }
 
+    public function discount(): Money
+    {
+        return $this->money($this->discount_minor);
+    }
+
     public function shipping(): Money
     {
         return $this->money($this->shipping_minor);
     }
 
+    public function tax(): Money
+    {
+        return $this->money($this->tax_minor);
+    }
+
     public function total(): Money
     {
         return $this->money($this->total_minor);
+    }
+
+    public function isWholesale(): bool
+    {
+        return $this->order_type === OrderType::Wholesale;
     }
 
     public function isCancellable(): bool

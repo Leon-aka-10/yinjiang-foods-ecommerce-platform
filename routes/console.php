@@ -8,3 +8,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 \Illuminate\Support\Facades\Schedule::command('orders:release-expired')->everyFiveMinutes()->withoutOverlapping();
+
+\Illuminate\Support\Facades\Schedule::command('quotations:expire')->dailyAt('00:10')->withoutOverlapping();

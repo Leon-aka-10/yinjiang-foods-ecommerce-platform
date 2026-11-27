@@ -83,7 +83,7 @@
             </div>
 
             @if ($showWholesale || $product->purchase_mode === \App\Domain\Catalog\Enums\PurchaseMode::EnquiryOnly)
-                <a class="btn btn-primary" href="{{ route('wholesale') }}">{{ __('Request a quote') }}</a>
+                <a class="btn btn-primary" href="{{ route('rfq.create') }}">{{ __('Request a quote') }}</a>
             @endif
 
             <dl style="margin-top:1.4rem">

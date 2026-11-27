@@ -13,6 +13,9 @@
             @if ($order->reservation_expires_at && $order->isCancellable())
                 &middot; {{ __('Stock is reserved for you until :time.', ['time' => $order->reservation_expires_at->timezone($tz)->isoFormat('LT')]) }}
             @endif
+            @if ($order->quotation)
+                &middot; <a href="{{ route('account.quotations.show', $order->quotation) }}">{{ __('Quotation') }} {{ $order->quotation->label() }}</a>
+            @endif
         </p>
         {{-- Phase 5: payment instructions and online payment button go here. --}}
 
@@ -30,7 +33,7 @@
                         <tr wire:key="i-{{ $item->id }}">
                             <td><strong>{{ $item->displayName() }}</strong><br><span class="small muted">{{ $item->packaging_snapshot }} &middot; {{ $item->sku_snapshot }}</span></td>
                             <td>{{ $item->unitPrice()->format() }}</td>
-                            <td>{{ $item->quantity }}</td>
+                            <td>{{ number_format($item->quantity) }}</td>
                             <td>{{ $item->lineTotal()->format() }}</td>
                         </tr>
                     @endforeach
@@ -38,11 +41,21 @@
             </table>
         </div>
 
-        <div style="max-width:320px;margin-left:auto;margin-top:1rem">
+        <div style="max-width:340px;margin-left:auto;margin-top:1rem">
             <div class="summary-row"><span>{{ __('Subtotal') }}</span><span>{{ $order->subtotal()->format() }}</span></div>
+            @if ($order->discount_minor > 0)<div class="summary-row"><span>{{ __('Discount') }}</span><span>-{{ $order->discount()->format() }}</span></div>@endif
             <div class="summary-row"><span>{{ __('Shipping') }}</span><span>{{ $order->shipping()->format() }}</span></div>
+            @if ($order->tax_minor > 0)<div class="summary-row"><span>{{ __('Tax') }}</span><span>{{ $order->tax()->format() }}</span></div>@endif
             <div class="summary-row summary-total"><span>{{ __('Total') }}</span><span>{{ $order->total()->format() }}</span></div>
         </div>
+
+        @if ($order->isWholesale())
+            <dl style="margin-top:1rem">
+                @if ($order->incoterm)<dt class="label">{{ __('Incoterm') }}</dt><dd style="margin:0 0 .6rem">{{ $order->incoterm }}</dd>@endif
+                @if ($order->deposit_percent !== null)<dt class="label">{{ __('Deposit') }}</dt><dd style="margin:0 0 .6rem">{{ $order->deposit_percent }}%</dd>@endif
+                @if ($order->payment_terms)<dt class="label">{{ __('Payment terms') }}</dt><dd style="margin:0;white-space:pre-line">{{ $order->payment_terms }}</dd>@endif
+            </dl>
+        @endif
     </div>
 
     <div class="field-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">

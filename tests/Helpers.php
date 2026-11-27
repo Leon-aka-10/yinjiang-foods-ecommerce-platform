@@ -99,3 +99,70 @@ function placedOrder(int $quantity = 1, int $stock = 10): array
 
     return [$order, $variant, $user];
 }
+
+function wholesaleCustomer(): User
+{
+    $user = User::factory()->create([
+        'account_type' => 'wholesale', 'status' => 'active',
+        'wholesale_approved_at' => now(), 'company_name' => 'Acme Imports',
+    ]);
+    $user->assignRole('wholesale_customer');
+
+    return $user;
+}
+
+function staffWithRole(string $role): User
+{
+    $user = User::factory()->create(['account_type' => 'staff', 'status' => 'active']);
+    $user->assignRole($role);
+
+    return $user;
+}
+
+/** Payload for SubmitRfq. $lines is [variant_id => quantity]. */
+function rfqPayload(array $lines, array $override = []): array
+{
+    return array_replace([
+        'company_name' => 'Acme Imports', 'contact_name' => 'Jo Buyer', 'contact_email' => 'jo@acme.test',
+        'contact_phone' => '+65 6123 4567', 'destination_country' => 'SG', 'destination_port' => 'Singapore',
+        'incoterm' => 'CIF', 'preferred_currency' => 'USD', 'requirements' => 'Halal documents please.',
+        'ship_to' => [
+            'recipient_name' => 'Acme Imports', 'company' => 'Acme Imports', 'phone' => '+65 6123 4567',
+            'country_code' => 'SG', 'state' => '', 'city' => 'Singapore', 'postal_code' => '018956',
+            'address_line1' => '1 Harbour Road', 'address_line2' => '',
+        ],
+        'lines' => collect($lines)->map(fn ($qty, $variantId) => [
+            'variant_id' => $variantId, 'quantity' => $qty, 'requirements' => '',
+        ])->values()->all(),
+    ], $override);
+}
+
+/** An RFQ submitted by a wholesale customer for one variant. @return array{0: \App\Domain\RFQ\Models\Rfq, 1: User, 2: \App\Domain\Catalog\Models\ProductVariant} */
+function submittedRfq(int $quantity = 10, string $wholesaleUsd = '4.80'): array
+{
+    $variant = sellableVariant(mode: 'both', extraPrices: ['USD_wholesale' => $wholesaleUsd]);
+    $customer = wholesaleCustomer();
+    $rfq = app(\App\Domain\RFQ\Actions\SubmitRfq::class)->handle($customer, rfqPayload([$variant->id => $quantity]), 'rfq-' . $customer->id);
+
+    return [$rfq, $customer, $variant];
+}
+
+/** A draft v1 quotation for a fresh RFQ. @return array{0: \App\Domain\Quotations\Models\Quotation, 1: User, 2: User} quotation, customer, sales */
+function draftQuotation(int $quantity = 10): array
+{
+    [$rfq, $customer] = submittedRfq($quantity);
+    $sales = staffWithRole('sales_manager');
+    $quotation = app(\App\Domain\Quotations\Actions\CreateQuotationFromRfq::class)->handle($rfq, $sales);
+
+    return [$quotation, $customer, $sales];
+}
+
+/** A sent v1 quotation. @return array{0: \App\Domain\Quotations\Models\Quotation, 1: User, 2: User} */
+function sentQuotation(int $quantity = 10): array
+{
+    [$quotation, $customer, $sales] = draftQuotation($quantity);
+    $quotation = app(\App\Domain\Quotations\Actions\SendQuotation::class)->handle($quotation, $sales);
+
+    return [$quotation, $customer, $sales];
+}
+

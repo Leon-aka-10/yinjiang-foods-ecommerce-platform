@@ -29,3 +29,20 @@ Route::middleware('permission:categories.manage')->group(function () {
 Route::middleware('permission:shipments.manage')->group(function () {
     Route::get('/shipping', \App\Livewire\Admin\Shipping\ShippingZones::class)->name('shipping.index');
 });
+
+Route::middleware('permission:rfqs.view')->group(function () {
+    Route::get('/rfqs', \App\Livewire\Admin\Rfqs\RfqIndex::class)->name('rfqs.index');
+    Route::get('/rfqs/{rfq}', \App\Livewire\Admin\Rfqs\RfqShow::class)->name('rfqs.show');
+});
+
+Route::middleware('permission:customers.manage')->group(function () {
+    Route::get('/customers', \App\Livewire\Admin\Customers\CustomerIndex::class)->name('customers.index');
+});
+
+Route::middleware('permission:rfqs.view')->group(function () {
+    Route::get('/quotations/{quotation}', \App\Livewire\Admin\Quotations\QuotationShow::class)->name('quotations.show');
+});
+
+Route::middleware('permission:quotations.manage')->group(function () {
+    Route::get('/quotations/{quotation}/edit', \App\Livewire\Admin\Quotations\QuotationEditor::class)->name('quotations.edit');
+});

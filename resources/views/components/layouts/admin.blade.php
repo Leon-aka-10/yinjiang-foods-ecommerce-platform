@@ -19,6 +19,12 @@
                 @can('categories.manage')
                     <a href="{{ route('admin.categories.index') }}" @class(['active' => request()->routeIs('admin.categories.*')])>Categories</a>
                 @endcan
+                @can('rfqs.view')
+                    <a href="{{ route('admin.rfqs.index') }}" @class(['active' => request()->routeIs('admin.rfqs.*') || request()->routeIs('admin.quotations.*')])>RFQs</a>
+                @endcan
+                @can('customers.manage')
+                    <a href="{{ route('admin.customers.index') }}" @class(['active' => request()->routeIs('admin.customers.*')])>Customers</a>
+                @endcan
                 @can('shipments.manage')
                     <a href="{{ route('admin.shipping.index') }}" @class(['active' => request()->routeIs('admin.shipping.*')])>Shipping</a>
                 @endcan

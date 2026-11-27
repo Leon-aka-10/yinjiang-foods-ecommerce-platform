@@ -21,6 +21,7 @@
                 <x-switchers />
                 @auth
                     <a href="{{ route('account.orders') }}">{{ __('My orders') }}</a>
+                    <a href="{{ route('account.rfqs') }}">{{ __('My quotes') }}</a>
                     <a href="{{ route('account.addresses') }}">{{ __('Addresses') }}</a>
                     <form method="POST" action="{{ route('store.logout') }}" style="display:inline">
                         @csrf

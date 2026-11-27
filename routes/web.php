@@ -19,7 +19,6 @@ Route::post('/locale/{locale}', function (string $locale) {
 Route::get('/', [\App\Http\Controllers\StorefrontController::class, 'home'])->name('home');
 Route::get('/products', \App\Livewire\Storefront\ProductIndex::class)->name('products.index');
 Route::get('/products/{slug}', \App\Livewire\Storefront\ProductShow::class)->name('products.show');
-Route::view('/wholesale', 'storefront.wholesale')->name('wholesale');
 
 Route::post('/currency/{code}', function (string $code) {
     $code = strtoupper($code);
@@ -50,4 +49,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/account/addresses', \App\Livewire\Account\AddressBook::class)->name('account.addresses');
     Route::get('/account/orders', \App\Livewire\Account\OrderIndex::class)->name('account.orders');
     Route::get('/account/orders/{order}', \App\Livewire\Account\OrderShow::class)->name('account.orders.show');
+});
+
+// ---- Wholesale RFQ (Phase 4) ----
+Route::redirect('/wholesale', '/rfq/new')->name('wholesale');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/rfq/new', \App\Livewire\Account\RfqForm::class)->name('rfq.create');
+    Route::get('/account/rfqs', \App\Livewire\Account\RfqIndex::class)->name('account.rfqs');
+    Route::get('/account/rfqs/{rfq}', \App\Livewire\Account\RfqShow::class)->name('account.rfqs.show');
+});
+
+Route::get('/documents/quotations/{quotation}/pdf', [\App\Http\Controllers\QuotationDocumentController::class, 'pdf'])
+    ->middleware(['auth', 'verified'])
+    ->name('documents.quotations.pdf');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/account/quotations/{quotation}', \App\Livewire\Account\QuotationShow::class)->name('account.quotations.show');
 });
