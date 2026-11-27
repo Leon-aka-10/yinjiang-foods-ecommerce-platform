@@ -15,10 +15,13 @@
                 <a href="{{ route('home') }}">{{ __('Home') }}</a>
                 <a href="{{ route('products.index') }}">{{ __('Products') }}</a>
                 <a href="{{ route('wholesale') }}">{{ __('Wholesale') }}</a>
+                <livewire:storefront.cart-badge />
             </nav>
             <div class="header-tools">
                 <x-switchers />
                 @auth
+                    <a href="{{ route('account.orders') }}">{{ __('My orders') }}</a>
+                    <a href="{{ route('account.addresses') }}">{{ __('Addresses') }}</a>
                     <form method="POST" action="{{ route('store.logout') }}" style="display:inline">
                         @csrf
                         <button type="submit" class="linklike">{{ __('Log out') }}</button>

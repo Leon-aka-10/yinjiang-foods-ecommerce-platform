@@ -19,6 +19,9 @@
                 @can('categories.manage')
                     <a href="{{ route('admin.categories.index') }}" @class(['active' => request()->routeIs('admin.categories.*')])>Categories</a>
                 @endcan
+                @can('shipments.manage')
+                    <a href="{{ route('admin.shipping.index') }}" @class(['active' => request()->routeIs('admin.shipping.*')])>Shipping</a>
+                @endcan
                 <a href="{{ route('home') }}">View store</a>
             </nav>
             <form method="POST" action="{{ route('store.logout') }}" style="display:inline">

@@ -35,7 +35,7 @@
                             <tr>
                                 <th>{{ __('Packaging') }}</th>
                                 <th>{{ __('MOQ') }}</th>
-                                @if ($showRetail)<th>{{ __('Retail price') }}</th>@endif
+                                @if ($showRetail)<th>{{ __('Retail price') }}</th><th></th>@endif
                                 @if ($showWholesale && $canSeeWholesale)<th>{{ __('Wholesale price') }}</th>@endif
                             </tr>
                         </thead>
@@ -52,6 +52,11 @@
                                                 @if ($retail['fallback'])<span class="small muted">({{ $retail['money']->currency }})</span>@endif
                                             @else
                                                 <span class="muted">{{ __('Price on request') }}</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if ($retail['money'])
+                                                <livewire:storefront.add-to-cart :variant-id="$variant->id" :key="'atc-' . $variant->id" />
                                             @endif
                                         </td>
                                     @endif
@@ -77,7 +82,6 @@
                 @endif
             </div>
 
-            {{-- Phase 3: add-to-cart for retail-enabled products goes here. --}}
             @if ($showWholesale || $product->purchase_mode === \App\Domain\Catalog\Enums\PurchaseMode::EnquiryOnly)
                 <a class="btn btn-primary" href="{{ route('wholesale') }}">{{ __('Request a quote') }}</a>
             @endif

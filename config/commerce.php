@@ -17,4 +17,15 @@ return [
 
     // Disk for product images and documents: public (local dev) or s3 (staging/production).
     'media_disk' => env('MEDIA_DISK', 'public'),
+
+    'cart' => [
+        'max_line_quantity' => 1000,
+    ],
+
+    'checkout' => [
+        // How long stock stays reserved for an unpaid order before the scheduler releases it.
+        'reservation_minutes' => (int) env('CHECKOUT_RESERVATION_MINUTES', 60),
+    ],
+
+    'order_reference_prefix' => 'YJ',
 ];

@@ -55,4 +55,9 @@ class User extends Authenticatable implements MustVerifyEmail
             && $this->wholesale_approved_at !== null
             && $this->status === AccountStatus::Active;
     }
+
+    public function carts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Domain\Cart\Models\Cart::class);
+    }
 }

@@ -107,3 +107,16 @@ textarea.input { min-height: 90px; }
 .stat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
 .stat strong { display: block; font-size: 1.8rem; color: var(--brand); }
+
+/* ---- Phase 3: cart, checkout, addresses ---- */
+.cart-badge { background: var(--gold); color: var(--brand); border-radius: 999px; padding: 0 .5rem; font-size: .75rem; font-weight: 800; margin-left: .3rem; }
+.qty { width: 84px; }
+.two-col { display: grid; gap: 1.4rem; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .two-col { grid-template-columns: 2fr 1fr; } }
+.summary-row { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+.summary-total { border-top: 1px solid var(--line); margin-top: .5rem; padding-top: .6rem; font-weight: 800; font-size: 1.1rem; }
+.addr { border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; background: #fff; display: block; margin-bottom: .6rem; cursor: pointer; }
+.addr input { margin-right: .5rem; }
+.addr-disabled { opacity: .55; cursor: not-allowed; }
+.badge-danger { background: #f8dcd9; color: var(--accent); }
+.issue { color: var(--accent); font-size: .82rem; }

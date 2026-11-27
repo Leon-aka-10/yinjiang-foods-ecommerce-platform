@@ -41,3 +41,13 @@ Route::post('/account/logout', function (\Illuminate\Http\Request $request) {
 
     return redirect()->route('home');
 })->middleware('auth')->name('store.logout');
+
+// ---- Cart and checkout (Phase 3) ----
+Route::get('/cart', \App\Livewire\Storefront\CartPage::class)->name('cart');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/checkout', \App\Livewire\Storefront\Checkout::class)->name('checkout');
+    Route::get('/account/addresses', \App\Livewire\Account\AddressBook::class)->name('account.addresses');
+    Route::get('/account/orders', \App\Livewire\Account\OrderIndex::class)->name('account.orders');
+    Route::get('/account/orders/{order}', \App\Livewire\Account\OrderShow::class)->name('account.orders.show');
+});

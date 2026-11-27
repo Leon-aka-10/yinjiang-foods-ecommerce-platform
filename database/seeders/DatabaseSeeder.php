@@ -31,8 +31,8 @@ class DatabaseSeeder extends Seeder
             );
             $admin->syncRoles('super_admin');
 
-            // Dev-only placeholder product (uses its own 'sauces' category). Delete once real data is imported.
-            $this->call(SampleCatalogSeeder::class);
+            // Dev-only placeholders. Delete once real data is imported.
+            $this->call([SampleCatalogSeeder::class, ShippingZoneSeeder::class]);
         }
     }
 }

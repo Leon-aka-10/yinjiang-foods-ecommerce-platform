@@ -25,3 +25,7 @@ Route::middleware('permission:products.manage')->group(function () {
 Route::middleware('permission:categories.manage')->group(function () {
     Route::get('/categories', CategoryIndex::class)->name('categories.index');
 });
+
+Route::middleware('permission:shipments.manage')->group(function () {
+    Route::get('/shipping', \App\Livewire\Admin\Shipping\ShippingZones::class)->name('shipping.index');
+});
