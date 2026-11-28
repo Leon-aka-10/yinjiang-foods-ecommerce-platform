@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Domain\Payments\Models;
+
+use App\Domain\Orders\Models\Order;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Invoice extends Model
+{
+    protected $fillable = ['order_id', 'number', 'document_path', 'total_minor', 'currency', 'issued_at'];
+
+    protected function casts(): array
+    {
+        return ['issued_at' => 'datetime'];
+    }
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class)->withTrashed();
+    }
+}

@@ -22,6 +22,9 @@
                 @can('rfqs.view')
                     <a href="{{ route('admin.rfqs.index') }}" @class(['active' => request()->routeIs('admin.rfqs.*') || request()->routeIs('admin.quotations.*')])>RFQs</a>
                 @endcan
+                @can('payments.view')
+                    <a href="{{ route('admin.payments.index') }}" @class(['active' => request()->routeIs('admin.payments.*')])>Payments</a>
+                @endcan
                 @can('customers.manage')
                     <a href="{{ route('admin.customers.index') }}" @class(['active' => request()->routeIs('admin.customers.*')])>Customers</a>
                 @endcan

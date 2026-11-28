@@ -7,7 +7,7 @@ use App\Livewire\Admin\Products\ProductForm;
 use App\Livewire\Admin\Products\ProductIndex;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('role:super_admin|admin|sales_manager|inventory_manager|order_manager')
+Route::middleware('role:super_admin|admin|sales_manager|inventory_manager|order_manager|finance_manager')
     ->group(function () {
         Route::get('/', fn () => view('admin.dashboard', [
             'products' => Product::count(),
@@ -45,4 +45,9 @@ Route::middleware('permission:rfqs.view')->group(function () {
 
 Route::middleware('permission:quotations.manage')->group(function () {
     Route::get('/quotations/{quotation}/edit', \App\Livewire\Admin\Quotations\QuotationEditor::class)->name('quotations.edit');
+});
+
+Route::middleware('permission:payments.view')->group(function () {
+    Route::get('/payments', \App\Livewire\Admin\Payments\PaymentIndex::class)->name('payments.index');
+    Route::get('/payments/{payment}', \App\Livewire\Admin\Payments\PaymentShow::class)->name('payments.show');
 });

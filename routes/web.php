@@ -67,3 +67,10 @@ Route::get('/documents/quotations/{quotation}/pdf', [\App\Http\Controllers\Quota
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/account/quotations/{quotation}', \App\Livewire\Account\QuotationShow::class)->name('account.quotations.show');
 });
+
+// ---- Payment documents (Phase 5) ----
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/documents/payment-proofs/{proof}', [\App\Http\Controllers\PaymentDocumentController::class, 'proof'])->name('documents.payment-proofs.show');
+    Route::get('/documents/orders/{order}/invoice', [\App\Http\Controllers\OrderDocumentController::class, 'invoice'])->name('documents.orders.invoice');
+    Route::get('/documents/orders/{order}/proforma', [\App\Http\Controllers\OrderDocumentController::class, 'proforma'])->name('documents.orders.proforma');
+});

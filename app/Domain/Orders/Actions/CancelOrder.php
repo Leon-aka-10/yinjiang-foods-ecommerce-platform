@@ -6,6 +6,8 @@ use App\Domain\Inventory\Services\InventoryService;
 use App\Domain\Orders\Enums\OrderStatus;
 use App\Domain\Orders\Enums\PaymentStatus;
 use App\Domain\Orders\Models\Order;
+use App\Domain\Payments\Enums\PaymentRecordStatus;
+use App\Domain\Payments\Models\Payment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -25,6 +27,11 @@ class CancelOrder
             }
 
             $this->inventory->releaseForOrder($locked);
+
+            // Payment attempts still waiting for money are abandoned with the order.
+            Payment::where('order_id', $locked->id)
+                ->where('status', PaymentRecordStatus::Pending->value)
+                ->update(['status' => PaymentRecordStatus::Cancelled->value, 'failure_reason' => 'order cancelled']);
 
             $locked->update([
                 'status' => OrderStatus::Cancelled,

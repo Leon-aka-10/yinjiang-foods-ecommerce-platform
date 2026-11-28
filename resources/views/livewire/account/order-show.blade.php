@@ -17,7 +17,7 @@
                 &middot; <a href="{{ route('account.quotations.show', $order->quotation) }}">{{ __('Quotation') }} {{ $order->quotation->label() }}</a>
             @endif
         </p>
-        {{-- Phase 5: payment instructions and online payment button go here. --}}
+        <livewire:account.order-payments :order="$order" :key="'pay-' . $order->id" />
 
         @can('cancel', $order)
             <button class="btn btn-danger btn-sm" style="margin-top:.8rem" wire:click="cancel" wire:confirm="{{ __('Cancel this order?') }}">{{ __('Cancel order') }}</button>

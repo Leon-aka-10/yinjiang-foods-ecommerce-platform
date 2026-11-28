@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CurrencySeeder::class,
             WarehouseSeeder::class,
             RoleSeeder::class,
+            FinanceRoleSeeder::class,
             CategorySeeder::class,
         ]);
 
