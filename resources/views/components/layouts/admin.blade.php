@@ -13,8 +13,14 @@
             <a href="{{ route('admin.dashboard') }}" class="logo">YINJIANG <span>Admin</span></a>
             <nav class="nav">
                 <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
+                @can('orders.view')
+                    <a href="{{ route('admin.orders.index') }}" @class(['active' => request()->routeIs('admin.orders.*')])>Orders</a>
+                @endcan
                 @can('products.manage')
                     <a href="{{ route('admin.products.index') }}" @class(['active' => request()->routeIs('admin.products.*')])>Products</a>
+                @endcan
+                @can('inventory.manage')
+                    <a href="{{ route('admin.inventory.index') }}" @class(['active' => request()->routeIs('admin.inventory.*')])>Inventory</a>
                 @endcan
                 @can('categories.manage')
                     <a href="{{ route('admin.categories.index') }}" @class(['active' => request()->routeIs('admin.categories.*')])>Categories</a>
@@ -27,6 +33,9 @@
                 @endcan
                 @can('customers.manage')
                     <a href="{{ route('admin.customers.index') }}" @class(['active' => request()->routeIs('admin.customers.*')])>Customers</a>
+                @endcan
+                @can('reports.view')
+                    <a href="{{ route('admin.reports.index') }}" @class(['active' => request()->routeIs('admin.reports.*')])>Reports</a>
                 @endcan
                 @can('shipments.manage')
                     <a href="{{ route('admin.shipping.index') }}" @class(['active' => request()->routeIs('admin.shipping.*')])>Shipping</a>

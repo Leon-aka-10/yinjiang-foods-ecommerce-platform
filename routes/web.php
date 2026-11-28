@@ -74,3 +74,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/documents/orders/{order}/invoice', [\App\Http\Controllers\OrderDocumentController::class, 'invoice'])->name('documents.orders.invoice');
     Route::get('/documents/orders/{order}/proforma', [\App\Http\Controllers\OrderDocumentController::class, 'proforma'])->name('documents.orders.proforma');
 });
+
+Route::get('/documents/shipment-documents/{document}', [\App\Http\Controllers\ShipmentDocumentController::class, 'show'])
+    ->middleware(['auth', 'verified'])
+    ->name('documents.shipment-documents.show');

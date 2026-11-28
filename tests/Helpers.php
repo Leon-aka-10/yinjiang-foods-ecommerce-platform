@@ -166,3 +166,16 @@ function sentQuotation(int $quantity = 10): array
     return [$quotation, $customer, $sales];
 }
 
+
+/** A retail order that is fully paid and in processing. @return array{0: \App\Domain\Orders\Models\Order, 1: \App\Domain\Catalog\Models\ProductVariant, 2: User} */
+function paidOrder(int $quantity = 1, int $stock = 10): array
+{
+    config(['payments.bank_transfer.accounts' => ['*' => ['account_name' => 'T', 'bank_name' => 'B', 'account_number' => '1', 'swift' => 'X']]]);
+
+    [$order, $variant, $user] = placedOrder($quantity, $stock);
+
+    $payment = app(\App\Domain\Payments\Actions\StartBankTransfer::class)->handle($order, $user);
+    app(\App\Domain\Payments\Actions\ConfirmPayment::class)->handle($payment, $order->total_minor, 'TXN-' . $order->id, 'bank', staffWithRole('finance_manager'));
+
+    return [$order->fresh(['items']), $variant, $user];
+}

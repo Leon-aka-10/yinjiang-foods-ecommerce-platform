@@ -51,3 +51,17 @@ Route::middleware('permission:payments.view')->group(function () {
     Route::get('/payments', \App\Livewire\Admin\Payments\PaymentIndex::class)->name('payments.index');
     Route::get('/payments/{payment}', \App\Livewire\Admin\Payments\PaymentShow::class)->name('payments.show');
 });
+
+Route::middleware('permission:orders.view')->group(function () {
+    Route::get('/orders', \App\Livewire\Admin\Orders\OrderIndex::class)->name('orders.index');
+    Route::get('/orders/{order}', \App\Livewire\Admin\Orders\OrderShow::class)->name('orders.show');
+});
+
+Route::middleware('permission:inventory.manage')->group(function () {
+    Route::get('/inventory', \App\Livewire\Admin\Inventory\InventoryIndex::class)->name('inventory.index');
+});
+
+Route::middleware('permission:reports.view')->group(function () {
+    Route::get('/reports', \App\Livewire\Admin\Reports\SalesReports::class)->name('reports.index');
+    Route::get('/reports/orders.csv', [\App\Http\Controllers\ReportExportController::class, 'orders'])->name('reports.orders-csv');
+});

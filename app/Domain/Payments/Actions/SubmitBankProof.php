@@ -74,6 +74,8 @@ class SubmitBankProof
                 'user_id' => $user->id,
             ]);
 
+            \App\Domain\Payments\Events\BankProofSubmitted::dispatch($proof);
+
             return $proof;
         });
     }

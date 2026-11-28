@@ -10,3 +10,5 @@ Artisan::command('inspire', function () {
 \Illuminate\Support\Facades\Schedule::command('orders:release-expired')->everyFiveMinutes()->withoutOverlapping();
 
 \Illuminate\Support\Facades\Schedule::command('quotations:expire')->dailyAt('00:10')->withoutOverlapping();
+
+\Illuminate\Support\Facades\Schedule::command('inventory:low-stock-digest')->dailyAt('07:00')->withoutOverlapping();

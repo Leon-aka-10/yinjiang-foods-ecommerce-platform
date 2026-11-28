@@ -18,6 +18,7 @@
             @endif
         </p>
         <livewire:account.order-payments :order="$order" :key="'pay-' . $order->id" />
+@includeIf('account.orders.shipments-slot', ['order' => $order])
 
         @can('cancel', $order)
             <button class="btn btn-danger btn-sm" style="margin-top:.8rem" wire:click="cancel" wire:confirm="{{ __('Cancel this order?') }}">{{ __('Cancel order') }}</button>
