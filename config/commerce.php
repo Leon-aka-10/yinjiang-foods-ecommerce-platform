@@ -10,6 +10,7 @@ return [
         'CNY' => 2,
         'EUR' => 2,
         'GBP' => 2,
+        'NGN' => 2,
     ],
     'default_currency' => 'USD',
 

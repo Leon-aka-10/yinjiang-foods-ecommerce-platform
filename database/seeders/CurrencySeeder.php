@@ -14,6 +14,7 @@ class CurrencySeeder extends Seeder
             ['code' => 'CNY', 'name' => 'Chinese Yuan', 'symbol' => '¥', 'minor_unit' => 2],
             ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'minor_unit' => 2],
             ['code' => 'GBP', 'name' => 'Pound Sterling', 'symbol' => '£', 'minor_unit' => 2],
+            ['code' => 'NGN', 'name' => 'Nigerian Naira', 'symbol' => '₦', 'minor_unit' => 2],
         ];
 
         DB::table('currencies')->upsert(
